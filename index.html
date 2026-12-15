@@ -20,6 +20,7 @@ body{margin:0;background:var(--paper);color:var(--ink);
   font-family:"Huninn","PingFang TC","Microsoft JhengHei",sans-serif;
   line-height:1.35;font-size:16px}
 a{color:inherit}
+.item a{color:#2563eb;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .topbar{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--paper);
   border-bottom:3px solid var(--ink)}
 .topbar-in{max-width:880px;margin:auto;display:flex;align-items:center;gap:8px;
@@ -320,6 +321,16 @@ function renderTabs(){
   }));
 }
 
+function linkify(text){
+  return esc(text||"").replace(/https?:\/\/[^\s<]+/g,url=>{
+    const clean=url.replace(/[，。）)]+$/,"");
+    const tail=url.slice(clean.length);
+    const label=/google\.[^/]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(clean)?"Google 地圖":
+      /instagram\.com/.test(clean)?"Instagram 連結":"連結";
+    return '<a href="'+clean+'" target="_blank" rel="noopener noreferrer">'+label+"</a>"+tail;
+  });
+}
+
 function renderItems(){
   const dayItems=items.filter(i=>i.day_date===selectedDate)
     .sort((a,b)=>a.sort_order-b.sort_order);
@@ -327,7 +338,7 @@ function renderItems(){
     '<article class="item"><span class="time">'+esc(i.time_label)+"</span>"+
     (i.tag?'<span class="'+tagClass(i.tag)+'">'+esc(i.tag)+"</span>":"")+
     (i.is_must_go?'<span class="must">必去</span>':"")+
-    "<h3>"+esc(i.title)+"</h3><p>"+esc(i.detail)+"</p>"+
+    "<h3>"+esc(i.title)+"</h3><p>"+linkify(i.detail)+"</p>"+
     (isEditor?'<div class="edit-row">'+
       '<button type="button" class="btn white" data-edit="'+esc(i.id)+'">編輯</button>'+
       '<button type="button" class="btn coral" data-del="'+esc(i.id)+'">刪除</button></div>':"")+
