@@ -130,7 +130,7 @@ dialog .btn{padding:6px 18px}
     <div class="pills">
       <span class="pill coral">2 大 1 小（10 歲）</span>
       <span class="pill yellow" id="countdown">出發倒數計算中…</span>
-      <span class="pill green">交通估計約 ¥61,300</span>
+      <span class="pill green">交通估計約 ¥60,300</span>
     </div>
     <svg class="hero-art" viewBox="0 0 760 230" role="img" aria-label="大阪城、電車與雪地合掌村插圖">
       <circle class="floaty" cx="680" cy="42" r="28" fill="#F6D27A" stroke="#3E3A39" stroke-width="5"/>
@@ -185,7 +185,7 @@ dialog .btn{padding:6px 18px}
     <div class="edit-row" id="addItemRow" hidden>
       <button class="btn green" id="addItemBtn" type="button">＋ 新增行程到這一天</button>
     </div>
-    <p>交通費用為 2 大 1 小（10 歲）預估，2027 年 1 月正式班表與票價開賣時再確認。交通總計約 ¥61,300，不含 1/27 名古屋市區交通與機票。</p>
+    <p>交通費用為 2 大 1 小（10 歲）預估，2027 年 1 月正式班表與票價開賣時再確認。交通總計約 ¥60,300，不含 1/27 名古屋市區交通與機票。</p>
   </section>
 
   <section id="hotels">
@@ -207,14 +207,14 @@ dialog .btn{padding:6px 18px}
     <p id="todoHint">登入編輯者帳號後，勾選會同步給同行的人看。</p>
   </section>
 
-  <footer>大阪・環球影城・高山・白川鄉・名古屋，慢慢玩就好。</footer>
+  <footer>大阪・高山・白川鄉・名古屋，慢慢玩就好。</footer>
 </main>
 
 <dialog id="itemDialog" aria-labelledby="itemDialogTitle">
   <form id="itemForm" method="dialog">
     <h3 id="itemDialogTitle">編輯行程</h3>
     <label for="fTitle">標題</label>
-    <input id="fTitle" type="text" required maxlength="120" placeholder="例如：日本環球影城">
+    <input id="fTitle" type="text" required maxlength="120" placeholder="例如：待在大阪">
     <label for="fTime">時間</label>
     <input id="fTime" type="text" maxlength="40" placeholder="例如：08:02–12:14、下午">
     <label for="fTag">標籤</label>
@@ -248,7 +248,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_EMrCfWcNEnrmbfPRGN9e_w_icyqPZ49";
 
 const DAYS = [
   {date:"2027-01-22", label:"1/22", dow:"週五・大阪"},
-  {date:"2027-01-23", label:"1/23", dow:"週六・環球影城"},
+  {date:"2027-01-23", label:"1/23", dow:"週六・大阪"},
   {date:"2027-01-24", label:"1/24", dow:"週日・高山"},
   {date:"2027-01-25", label:"1/25", dow:"週一・白川鄉"},
   {date:"2027-01-26", label:"1/26", dow:"週二・名古屋"},
@@ -261,8 +261,7 @@ let items = [
  {id:"demo-1",day_date:"2027-01-22",sort_order:1,time_label:"09:20–12:50",title:"JX822 桃園 → 關西機場",detail:"抵達後領行李、入境，前往利木津巴士站。",tag:"航班",is_must_go:false},
  {id:"demo-2",day_date:"2027-01-22",sort_order:2,time_label:"下午",title:"關西機場 → 梅田 利木津巴士",detail:"約 60 分鐘，不用預約。大人 ¥1,800／小孩 ¥900，2大1小 ¥4,500。約 14:30–15:00 到飯店。",tag:"巴士",is_must_go:false},
  {id:"demo-3",day_date:"2027-01-22",sort_order:3,time_label:"傍晚",title:"入住 Canopy by Hilton Osaka Umeda",detail:"放好行李，梅田附近吃晚餐、逛逛，早點休息。",tag:"住宿",is_must_go:false},
- {id:"demo-4",day_date:"2027-01-23",sort_order:1,time_label:"上午",title:"JR 大阪 → 環球城站",detail:"前往日本環球影城，刷 IC 卡。",tag:"電車",is_must_go:false},
- {id:"demo-5",day_date:"2027-01-23",sort_order:2,time_label:"全天",title:"日本環球影城",detail:"環球影城一日遊，不去神戶了。",tag:"景點",is_must_go:true},
+ {id:"demo-4",day_date:"2027-01-23",sort_order:1,time_label:"全天",title:"待在大阪",detail:"不去環球，待在大阪",tag:"",is_must_go:false},
  {id:"demo-8",day_date:"2027-01-24",sort_order:1,time_label:"07:30",title:"離開飯店前往 JR 大阪站",detail:"提早到站，找月台、買早餐和飲料。",tag:"步行",is_must_go:false},
  {id:"demo-9",day_date:"2027-01-24",sort_order:2,time_label:"08:02–12:14",title:"特急飛驒25號 大阪 → 高山",detail:"直達約 4 小時 12 分。大人指定席 ¥8,450／小孩約 ¥4,220，2大1小約 ¥21,120。大行李放車廂行李區，先到先放，選位盡量靠近車廂出入口。",tag:"電車",is_must_go:false},
  {id:"demo-10",day_date:"2027-01-24",sort_order:3,time_label:"下午",title:"入住 Ascend Hotel Takayama",detail:"高山老街散步、吃飛驒牛小吃。下午不排行程，雪天延誤也不怕。",tag:"住宿",is_must_go:false},
@@ -272,7 +271,7 @@ let items = [
  {id:"demo-14",day_date:"2027-01-26",sort_order:1,time_label:"11:35–14:04",title:"特急飛驒 高山 → 名古屋",detail:"直達約 2 小時 29 分。大人 ¥6,140／小孩 ¥3,060，2大1小 ¥15,340。大行李放車廂行李區，先到先放。",tag:"電車",is_must_go:false},
  {id:"demo-15",day_date:"2027-01-26",sort_order:2,time_label:"下午",title:"名古屋站 → 榮 地下鐵東山線",detail:"約 5 分鐘。大人 ¥210／小孩 ¥100，2大1小 ¥520。約 15:00 到飯店。",tag:"電車",is_must_go:false},
  {id:"demo-16",day_date:"2027-01-26",sort_order:3,time_label:"傍晚",title:"入住 Comfort Hotel Nagoya Sakae",detail:"榮商圈吃晚餐、逛街。",tag:"住宿",is_must_go:false},
- {id:"demo-17",day_date:"2027-01-27",sort_order:1,time_label:"全天",title:"名古屋榮商圈購物",detail:"市區地下鐵大人 ¥210／小孩 ¥100 起（每趟），這天市區交通不算進 ¥61,300 總計。",tag:"購物",is_must_go:false},
+ {id:"demo-17",day_date:"2027-01-27",sort_order:1,time_label:"全天",title:"名古屋榮商圈購物",detail:"市區地下鐵大人 ¥210／小孩 ¥100 起（每趟），這天市區交通不算進 ¥60,300 總計。",tag:"購物",is_must_go:false},
  {id:"demo-18",day_date:"2027-01-28",sort_order:1,time_label:"05:40",title:"離開飯店，地下鐵榮 → 名古屋",detail:"約 05:50 搭車，預留轉乘時間到名鐵名古屋站。",tag:"電車",is_must_go:false},
  {id:"demo-19",day_date:"2027-01-28",sort_order:2,time_label:"06:47–07:20",title:"μSKY 名鐵名古屋 → 中部國際機場",detail:"指定席。大人 ¥1,640／小孩 ¥1,040，2大1小 ¥4,320（含地下鐵與 μticket）。",tag:"電車",is_must_go:false},
  {id:"demo-20",day_date:"2027-01-28",sort_order:3,time_label:"09:35",title:"CX563 名古屋 → 香港，轉 CX402 回桃園",detail:"CX563 09:35–13:25，CX402 18:25–20:10。",tag:"航班",is_must_go:false}
@@ -283,7 +282,6 @@ let todos = [
  {id:"demo-t2",sort_order:2,label:"12/25 台灣時間 08:00 訂白川鄉巴士（1/25 08:50 去、15:15 回），07:55 設鬧鐘，去回程分開訂",done:false},
  {id:"demo-t3",sort_order:3,label:"12/26 台灣時間 09:00 訂飛驒（1/26 11:35 高山→名古屋）",done:false},
  {id:"demo-t4",sort_order:4,label:"12/28 訂 μSKY 06:47（04:10 開賣，早上起床再訂通常還有位，08:00 提醒）",done:false},
- {id:"demo-t5",sort_order:5,label:"環球影城門票（確認是否已買／快速通關）",done:false},
  {id:"demo-t6",sort_order:6,label:"Visit Japan Web 登錄完成，截圖存手機",done:false},
  {id:"demo-t7",sort_order:7,label:"小孩護照帶著（兒童票查年齡時用）",done:false},
  {id:"demo-t8",sort_order:8,label:"雪地鞋、防滑鞋套、手套帽子準備好",done:false}
