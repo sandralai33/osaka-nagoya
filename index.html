@@ -326,7 +326,8 @@ function linkify(text){
     const clean=url.replace(/[，。）)]+$/,"");
     const tail=url.slice(clean.length);
     const label=/google\.[^/]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(clean)?"Google 地圖":
-      /instagram\.com/.test(clean)?"Instagram 連結":"連結";
+      /instagram\.com/.test(clean)?"Instagram 連結":
+      /xiaohongshu\.com|xhslink\.com/.test(clean)?"小紅書連結":"連結";
     return '<a href="'+clean+'" target="_blank" rel="noopener noreferrer">'+label+"</a>"+tail;
   });
 }
