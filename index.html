@@ -322,7 +322,7 @@ function renderTabs(){
 }
 
 function linkify(text){
-  return esc(text||"").replace(/https?:\/\/[^\s<]+/g,url=>{
+  return esc(text||"").replace(/(?:map|小紅書|Instagram)\s+(?=https?:\/\/)/gi,"").replace(/https?:\/\/[^\s<]+/g,url=>{
     const clean=url.replace(/[，。）)]+$/,"");
     const tail=url.slice(clean.length);
     const label=/google\.[^/]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(clean)?"map":
