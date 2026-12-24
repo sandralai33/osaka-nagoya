@@ -20,7 +20,7 @@ body{margin:0;background:var(--paper);color:var(--ink);
   font-family:"Huninn","PingFang TC","Microsoft JhengHei",sans-serif;
   line-height:1.35;font-size:16px}
 a{color:inherit}
-.item a{color:#2563eb;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.item p{white-space:pre-line}.todo span{white-space:pre-line}.item a{color:#2563eb;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .topbar{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--paper);
   border-bottom:3px solid var(--ink)}
 .topbar-in{max-width:880px;margin:auto;display:flex;align-items:center;gap:8px;
@@ -261,16 +261,16 @@ let items = [
  {id:"demo-1",day_date:"2027-01-22",sort_order:1,time_label:"09:20–12:50",title:"JX822 桃園 → 關西機場",detail:"抵達後領行李、入境，前往利木津巴士站。",tag:"航班",is_must_go:false},
  {id:"demo-2",day_date:"2027-01-22",sort_order:2,time_label:"下午",title:"關西機場 → 梅田 利木津巴士",detail:"約 60 分鐘，不用預約。大人 ¥1,800／小孩 ¥900，2大1小 ¥4,500。約 14:30–15:00 到飯店。",tag:"巴士",is_must_go:false},
  {id:"demo-3",day_date:"2027-01-22",sort_order:3,time_label:"傍晚",title:"入住 Canopy by Hilton Osaka Umeda",detail:"放好行李，梅田附近吃晚餐、逛逛，早點休息。",tag:"住宿",is_must_go:false},
- {id:"demo-4",day_date:"2027-01-23",sort_order:1,time_label:"全天",title:"待在大阪",detail:"不去環球，待在大阪",tag:"",is_must_go:false},
- {id:"demo-8",day_date:"2027-01-24",sort_order:1,time_label:"10:30",title:"離開飯店前往新大阪站",detail:"提早到新大阪站，搭 11:39 NOZOMI 374 前往名古屋。",tag:"交通",is_must_go:false},
- {id:"demo-9",day_date:"2027-01-24",sort_order:4,time_label:"下午",title:"入住 Ascend Hotel Takayama",detail:"抵達高山後入住 Ascend Hotel Takayama，晚餐可吃飛驒牛。",tag:"住宿",is_must_go:false},
+ {id:"demo-jr-pickup",day_date:"2027-01-22",sort_order:2.5,time_label:"抵達後",title:"在關空領 JR 車票（兩段）",detail:"在關空站綠色售票機領兩段車票，分兩次領取：①Haruka 30 訂位代號 47160；②NOZOMI 374 訂位代號 49663。帶付款同一張實體卡＋各自4位識別碼＋護照。",tag:"電車",is_must_go:true},{id:"demo-4",day_date:"2027-01-23",sort_order:1,time_label:"全天",title:"待在大阪",detail:"不去環球，待在大阪",tag:"",is_must_go:false},
+ {id:"demo-dinner-123",day_date:"2027-01-23",sort_order:1,time_label:"晚餐",title:"晚餐待 Sandra 選定（にし家本店 vs つるとんたん宗右衛門町店）",detail:"尚未定版，待 Sandra 選定：にし家本店 vs つるとんたん宗右衛門町店。",tag:"美食",is_must_go:false},{id:"demo-8",day_date:"2027-01-24",sort_order:1,time_label:"10:30",title:"離開飯店前往新大阪站",detail:"提早到新大阪站，搭 11:39 NOZOMI 374 前往名古屋。",tag:"交通",is_must_go:false},
+ {id:"demo-hida-124",day_date:"2027-01-24",sort_order:3.5,time_label:"名古屋→高山",title:"ひだ前後班次（首選售完依序改選）",detail:"ひだ11号 12:48開；ひだ83号 13:38→16:24（首選、臨時加班）；ひだ13号 14:48開。首選售完時依序改選前後班次。",tag:"電車",is_must_go:false},{id:"demo-9",day_date:"2027-01-24",sort_order:4,time_label:"下午",title:"入住 Ascend Hotel Takayama",detail:"抵達高山後入住 Ascend Hotel Takayama，晚餐可吃飛驒牛。",tag:"住宿",is_must_go:false},
  {id:"demo-10",day_date:"2027-01-24",sort_order:2,time_label:"11:39–12:28",title:"NOZOMI 374 新大阪 → 名古屋（已訂）",detail:"6號車 20-A/B/C，訂位代號 49663。2大1小 ¥16,690（已訂）。原大阪→高山直達巴士已取消，手續費 ¥300（不含在交通總計）。",tag:"電車",is_must_go:true},{id:"demo-10b",day_date:"2027-01-24",sort_order:3,time_label:"13:38–16:24",title:"ひだ83号 名古屋 → 高山",detail:"名古屋櫃台買 2 張大人飛驒周遊券 ¥24,740＋芷昀ひだ指定席去回兒童票，要求三人相鄰，劃ひだ83号與 1/26 ひだ8号。周遊券/小孩合計 ¥33,760（含 1/25 芷昀巴士兒童往復票）。",tag:"電車",is_must_go:true},
  {id:"demo-11",day_date:"2027-01-25",sort_order:1,time_label:"10:50–11:40",title:"濃飛巴士 高山 → 白川鄉（自由席・定版）",detail:["高山先吃早餐（飯店不含早餐）。","10:20 到高山濃飛巴士中心排隊換票＋買芷昀兒童票：大人用周遊券兌換券換自由席來回票，同櫃台買芷昀巴士兒童往復票，搭同一班自由席。","自由席不能預約，請提前排隊。","選定班次：10:50 高山出發 → 11:40 抵白川鄉。","","自由席時刻表｜高山 → 白川鄉","08:50 → 09:40","10:50 → 11:40（選定）","11:50 → 12:57","13:50 → 14:57","14:50 → 15:57","17:50 → 18:47","19:00 → 19:57（平日）","","自由席時刻表｜白川鄉 → 高山","10:55 → 12:02","13:15 → 14:05","15:15 → 16:05（選定）","16:15 → 17:20","17:30 → 18:35"].join(String.fromCharCode(10)),tag:"巴士",is_must_go:true},
  {id:"demo-12",day_date:"2027-01-25",sort_order:2,time_label:"白天",title:"白川鄉合掌村",detail:"看雪中的合掌造，展望台、老街慢慢逛。不看點燈，天黑前回高山。",tag:"景點",is_must_go:true},
  {id:"demo-13",day_date:"2027-01-25",sort_order:3,time_label:"15:15–16:05",title:"濃飛巴士 白川鄉 → 高山（自由席・定版）",detail:["選定班次：15:15 白川鄉出發 → 16:05 抵高山。","大人用周遊券兌換的自由席來回票、芷昀用兒童往復票，同一班自由席。","自由席不能預約，請提前 20–30 分鐘排隊。不要搭最後一班，雪天先看濃飛巴士公告。","","自由席時刻表｜白川鄉 → 高山","10:55 → 12:02","13:15 → 14:05","15:15 → 16:05（選定）","16:15 → 17:20","17:30 → 18:35"].join(String.fromCharCode(10)),tag:"巴士",is_must_go:true},
  {id:"demo-14",day_date:"2027-01-26",sort_order:1,time_label:"11:35–14:04",title:"ひだ8号 高山 → 名古屋",detail:"1/24 在名古屋櫃台買 2 張大人飛驒周遊券 ¥24,740＋芷昀ひだ指定席去回兒童票時一併劃位，要求三人相鄰。周遊券/小孩合計 ¥33,760。",tag:"電車",is_must_go:true},
  {id:"demo-15",day_date:"2027-01-26",sort_order:2,time_label:"下午",title:"名古屋站 → 榮 地下鐵東山線",detail:"約 5 分鐘。大人 ¥210／小孩 ¥100，2大1小 ¥520。約 15:00 到飯店。",tag:"電車",is_must_go:false},
- {id:"demo-16",day_date:"2027-01-26",sort_order:3,time_label:"傍晚",title:"入住 Comfort Hotel Nagoya Sakae",detail:"榮商圈吃晚餐、逛街。",tag:"住宿",is_must_go:false},
+ {id:"demo-hida-126",day_date:"2027-01-26",sort_order:1.5,time_label:"高山→名古屋",title:"ひだ前後班次（首選售完依序改選）",detail:"ひだ6号 09:36開；ひだ8号 11:35→14:04（首選）；ひだ10号 12:35開；ひだ12号 13:35開。首選售完時依序改選前後班次。",tag:"電車",is_must_go:false},{id:"demo-16",day_date:"2027-01-26",sort_order:3,time_label:"傍晚",title:"入住 Comfort Hotel Nagoya Sakae",detail:"榮商圈吃晚餐、逛街。",tag:"住宿",is_must_go:false},
  {id:"demo-17",day_date:"2027-01-27",sort_order:1,time_label:"全天",title:"名古屋榮商圈購物",detail:"市區地下鐵大人 ¥210／小孩 ¥100 起（每趟），這天市區交通不算進 ¥60,040 總計。",tag:"購物",is_must_go:false},
  {id:"demo-18",day_date:"2027-01-28",sort_order:1,time_label:"05:40",title:"離開飯店，地下鐵榮 → 名古屋",detail:"約 05:50 搭車，預留轉乘時間到名鐵名古屋站。",tag:"電車",is_must_go:false},
  {id:"demo-19",day_date:"2027-01-28",sort_order:2,time_label:"06:47–07:20",title:"μSKY 名鐵名古屋 → 中部國際機場",detail:"指定席。大人 ¥1,640／小孩 ¥1,040，2大1小 ¥4,320（含地下鐵與 μticket）。",tag:"電車",is_must_go:false},
@@ -278,7 +278,7 @@ let items = [
 ];
 
 let todos = [
- {id:"demo-t1",sort_order:1,label:"1/24 名古屋櫃台買 2 張大人飛驒周遊券 ¥24,740＋芷昀ひだ指定席去回兒童票，要求三人相鄰，劃ひだ83号與ひだ8号；1/25 高山濃飛巴士中心大人換自由席來回票時買芷昀巴士兒童往復票（周遊券/小孩合計 ¥33,760）",done:false},
+ {id:"demo-t-jr",sort_order:0.5,label:"1/22 關空站綠色售票機領兩段 JR 車票（分兩次）：Haruka 30 訂位代號 47160、NOZOMI 374 訂位代號 49663，帶付款同一張實體卡＋各自4位識別碼＋護照",done:false},{id:"demo-t1",sort_order:1,label:"1/24 名古屋櫃台買 2 張大人飛驒周遊券 ¥24,740＋芷昀ひだ指定席去回兒童票，要求三人相鄰，劃ひだ83号與ひだ8号；1/25 高山濃飛巴士中心大人換自由席來回票時買芷昀巴士兒童往復票（周遊券/小孩合計 ¥33,760）",done:false},
  
  
  {id:"demo-t4",sort_order:4,label:"12/28 訂 μSKY 06:47（04:10 開賣，早上起床再訂通常還有位，08:00 提醒）",done:false},
@@ -346,7 +346,7 @@ function renderItems(){
     : '<article class="item"><p>這天還沒有行程。</p></article>';
   $("addItemRow").hidden=!isEditor;
   document.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editItem(b.dataset.edit)));
-  document.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>deleteItem(b.dataset.del)));
+  document.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>deleteItem(b.dataset.del,b)));
 }
 
 function renderTodos(){
@@ -359,7 +359,7 @@ function renderTodos(){
     "</li>").join("");
   $("addTodoRow").hidden=!isEditor;
   document.querySelectorAll("[data-todo]").forEach(c=>c.addEventListener("change",()=>toggleTodo(c.dataset.todo,c.checked)));
-  document.querySelectorAll("[data-todo-del]").forEach(b=>b.addEventListener("click",()=>deleteTodo(b.dataset.todoDel)));
+  document.querySelectorAll("[data-todo-del]").forEach(b=>b.addEventListener("click",()=>deleteTodo(b.dataset.todoDel,b)));
 }
 
 async function loadData(){
@@ -430,7 +430,7 @@ $("itemForm").addEventListener("submit",async e=>{
     $("itemDialog").close(); renderItems();
   }finally{ $("itemSave").disabled=false; }
 });
-async function deleteItem(id){
+async function deleteItem(id,btn){if(btn&&btn.dataset.armed!=="1"){btn.dataset.armed="1";btn.textContent="確定刪除？";setTimeout(()=>{if(btn.isConnected){btn.dataset.armed="";btn.textContent="刪除";}},4000);return;}
   const i=items.find(x=>String(x.id)===String(id)); if(!i)return;
   if(!confirm("確定刪除「"+i.title+"」嗎？"))return;
   const {error}=await sb.from("itinerary_items").delete().eq("id",i.id);
@@ -449,9 +449,9 @@ async function toggleTodo(id,checked){
   if(error){showStatus("同步失敗："+error.message); renderTodos(); return;}
   t.done=checked; renderTodos();
 }
-async function deleteTodo(id){
+async function deleteTodo(id,btn){if(btn&&btn.dataset.armed!=="1"){btn.dataset.armed="1";btn.textContent="確定刪除？";setTimeout(()=>{if(btn.isConnected){btn.dataset.armed="";btn.textContent="刪除";}},4000);return;}
   const t=todos.find(x=>String(x.id)===String(id)); if(!t)return;
-  if(!confirm("確定刪除這個待辦嗎？"))return;
+  /* two-step delete */
   const {error}=await sb.from("todos").delete().eq("id",t.id);
   if(error){showStatus("刪除失敗："+error.message);return;}
   todos=todos.filter(x=>String(x.id)!==String(id)); renderTodos();
