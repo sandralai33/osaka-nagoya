@@ -131,7 +131,7 @@ dialog .btn{padding:6px 18px}
     <div class="pills">
       <span class="pill coral">成員：以捷・舒安・芷昀</span>
       <span class="pill yellow" id="countdown">出發倒數計算中…</span>
-      <span class="pill green">交通估計約 ¥63,690（1/24–26 ¥53,800＋巴士取消費 ¥300，不含 1/27 市區交通）</span>
+      <span class="pill green">交通估計約 ¥60,040（Haruka ¥4,750＋Nozomi ¥16,690＋周遊券/小孩 ¥33,760＋名古屋地鐵 ¥520＋μSKY ¥4,320；不含直達巴士取消費 ¥300、不含 1/27 市區交通）</span>
     </div>
     <svg class="hero-art" viewBox="0 0 760 230" role="img" aria-label="大阪城、電車與雪地合掌村插圖">
       <circle class="floaty" cx="680" cy="42" r="28" fill="#F6D27A" stroke="#3E3A39" stroke-width="5"/>
@@ -186,7 +186,7 @@ dialog .btn{padding:6px 18px}
     <div class="edit-row" id="addItemRow" hidden>
       <button class="btn green" id="addItemBtn" type="button">＋ 新增行程到這一天</button>
     </div>
-    <p>交通費用為 2 大 1 小（10 歲）預估，2027 年 1 月正式班表與票價開賣時再確認。交通總計約 ¥63,690，不含 1/27 名古屋市區交通與機票。</p>
+    <p>交通費用為 2 大 1 小（10 歲）預估，2027 年 1 月正式班表與票價開賣時再確認。交通總計約 ¥60,040，不含 1/27 名古屋市區交通與機票。</p>
   </section>
 
   <section id="hotels">
@@ -265,21 +265,21 @@ let items = [
  {id:"demo-4",day_date:"2027-01-23",sort_order:1,time_label:"全天",title:"待在大阪",detail:"不去環球，待在大阪",tag:"",is_must_go:false},
  {id:"demo-8",day_date:"2027-01-24",sort_order:1,time_label:"10:30",title:"離開飯店前往新大阪站",detail:"提早到新大阪站，搭 11:39 NOZOMI 374 前往名古屋。",tag:"交通",is_must_go:false},
  {id:"demo-9",day_date:"2027-01-24",sort_order:4,time_label:"下午",title:"入住 Ascend Hotel Takayama",detail:"抵達高山後入住 Ascend Hotel Takayama，晚餐可吃飛驒牛。",tag:"住宿",is_must_go:false},
- {id:"demo-10",day_date:"2027-01-24",sort_order:2,time_label:"11:39–12:28",title:"NOZOMI 374 新大阪 → 名古屋（已訂）",detail:"6號車 20-A/B/C，訂位代號 49663。2大1小 ¥16,690（已訂）。原大阪→高山直達巴士已取消，手續費 ¥300。",tag:"電車",is_must_go:true},{id:"demo-10b",day_date:"2027-01-24",sort_order:3,time_label:"13:38–16:24",title:"ひだ83号 名古屋 → 高山",detail:"名古屋站買飛驒周遊券巴士方案 3張 ¥37,110，並劃ひだ83号指定席（已含在周遊券）；1/26 回程ひだ8号也一併劃位。",tag:"電車",is_must_go:true},
- {id:"demo-11",day_date:"2027-01-25",sort_order:1,time_label:"10:50",title:"濃飛巴士 高山 → 白川鄉（自由席）",detail:"用飛驒周遊券兌換券搭自由席巴士，建議 10:50 出發，提前 20–30 分鐘排隊。費用已含在周遊券。",tag:"巴士",is_must_go:true},
+ {id:"demo-10",day_date:"2027-01-24",sort_order:2,time_label:"11:39–12:28",title:"NOZOMI 374 新大阪 → 名古屋（已訂）",detail:"6號車 20-A/B/C，訂位代號 49663。2大1小 ¥16,690（已訂）。原大阪→高山直達巴士已取消，手續費 ¥300（不含在交通總計）。",tag:"電車",is_must_go:true},{id:"demo-10b",day_date:"2027-01-24",sort_order:3,time_label:"13:38–16:24",title:"ひだ83号 名古屋 → 高山",detail:"名古屋櫃台買 2 張大人飛驒周遊券 ¥24,740＋芷昀ひだ指定席去回兒童票，要求三人相鄰，劃ひだ83号與 1/26 ひだ8号。周遊券/小孩合計 ¥33,760（含 1/25 芷昀巴士兒童往復票）。",tag:"電車",is_must_go:true},
+ {id:"demo-11",day_date:"2027-01-25",sort_order:1,time_label:"10:50",title:"濃飛巴士 高山 → 白川鄉（自由席）",detail:"在高山濃飛巴士中心，大人用周遊券兌換券換自由席來回票時，同櫃台買芷昀巴士兒童往復票，搭同一班自由席。建議 10:50 出發，提前 20–30 分鐘排隊。",tag:"巴士",is_must_go:true},
  {id:"demo-12",day_date:"2027-01-25",sort_order:2,time_label:"白天",title:"白川鄉合掌村",detail:"看雪中的合掌造，展望台、老街慢慢逛。不看點燈，天黑前回高山。",tag:"景點",is_must_go:true},
- {id:"demo-13",day_date:"2027-01-25",sort_order:3,time_label:"15:15 / 16:15",title:"濃飛巴士 白川鄉 → 高山（自由席）",detail:"周遊券兌換券自由席，建議搭 15:15 或 16:15 回高山，提前 20–30 分鐘排隊。費用已含在周遊券。",tag:"巴士",is_must_go:true},
- {id:"demo-14",day_date:"2027-01-26",sort_order:1,time_label:"11:35–14:04",title:"ひだ8号 高山 → 名古屋",detail:"買飛驒周遊券時一併劃位，費用已含在周遊券（3張 ¥37,110）。",tag:"電車",is_must_go:true},
+ {id:"demo-13",day_date:"2027-01-25",sort_order:3,time_label:"15:15 / 16:15",title:"濃飛巴士 白川鄉 → 高山（自由席）",detail:"大人用周遊券兌換的自由席來回票、芷昀用兒童往復票，同一班自由席。建議搭 15:15 或 16:15 回高山，提前 20–30 分鐘排隊。",tag:"巴士",is_must_go:true},
+ {id:"demo-14",day_date:"2027-01-26",sort_order:1,time_label:"11:35–14:04",title:"ひだ8号 高山 → 名古屋",detail:"1/24 在名古屋櫃台買 2 張大人飛驒周遊券 ¥24,740＋芷昀ひだ指定席去回兒童票時一併劃位，要求三人相鄰。周遊券/小孩合計 ¥33,760。",tag:"電車",is_must_go:true},
  {id:"demo-15",day_date:"2027-01-26",sort_order:2,time_label:"下午",title:"名古屋站 → 榮 地下鐵東山線",detail:"約 5 分鐘。大人 ¥210／小孩 ¥100，2大1小 ¥520。約 15:00 到飯店。",tag:"電車",is_must_go:false},
  {id:"demo-16",day_date:"2027-01-26",sort_order:3,time_label:"傍晚",title:"入住 Comfort Hotel Nagoya Sakae",detail:"榮商圈吃晚餐、逛街。",tag:"住宿",is_must_go:false},
- {id:"demo-17",day_date:"2027-01-27",sort_order:1,time_label:"全天",title:"名古屋榮商圈購物",detail:"市區地下鐵大人 ¥210／小孩 ¥100 起（每趟），這天市區交通不算進 ¥63,690 總計。",tag:"購物",is_must_go:false},
+ {id:"demo-17",day_date:"2027-01-27",sort_order:1,time_label:"全天",title:"名古屋榮商圈購物",detail:"市區地下鐵大人 ¥210／小孩 ¥100 起（每趟），這天市區交通不算進 ¥60,040 總計。",tag:"購物",is_must_go:false},
  {id:"demo-18",day_date:"2027-01-28",sort_order:1,time_label:"05:40",title:"離開飯店，地下鐵榮 → 名古屋",detail:"約 05:50 搭車，預留轉乘時間到名鐵名古屋站。",tag:"電車",is_must_go:false},
  {id:"demo-19",day_date:"2027-01-28",sort_order:2,time_label:"06:47–07:20",title:"μSKY 名鐵名古屋 → 中部國際機場",detail:"指定席。大人 ¥1,640／小孩 ¥1,040，2大1小 ¥4,320（含地下鐵與 μticket）。",tag:"電車",is_must_go:false},
  {id:"demo-20",day_date:"2027-01-28",sort_order:3,time_label:"09:35",title:"CX563 名古屋 → 香港，轉 CX402 回桃園",detail:"CX563 09:35–13:25，CX402 18:25–20:10。",tag:"航班",is_must_go:false}
 ];
 
 let todos = [
- {id:"demo-t1",sort_order:1,label:"名古屋站買飛驒周遊券巴士方案 3張 ¥37,110，劃ひだ83号（1/24 13:38→高山）與ひだ8号（1/26 11:35→名古屋）",done:false},
+ {id:"demo-t1",sort_order:1,label:"1/24 名古屋櫃台買 2 張大人飛驒周遊券 ¥24,740＋芷昀ひだ指定席去回兒童票，要求三人相鄰，劃ひだ83号與ひだ8号；1/25 高山濃飛巴士中心大人換自由席來回票時買芷昀巴士兒童往復票（周遊券/小孩合計 ¥33,760）",done:false},
  
  
  {id:"demo-t4",sort_order:4,label:"12/28 訂 μSKY 06:47（04:10 開賣，早上起床再訂通常還有位，08:00 提醒）",done:false},
